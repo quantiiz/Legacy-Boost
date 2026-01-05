@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legacy Boost</title>
+  <meta name="description" content="Legacy Boost — услуги для роста, прокачки и улучшения результатов." />
+  <meta name="theme-color" content="#0b0f17" />
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --panel:#111827;
+      --panel2:#0f172a;
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --brand:#22c55e;
+      --brand2:#60a5fa;
+      --danger:#ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --ring: 0 0 0 4px rgba(34,197,94,.18);
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1100px 600px at 20% 10%, rgba(96,165,250,.22), transparent 60%),
+                  radial-gradient(900px 700px at 85% 20%, rgba(34,197,94,.20), transparent 55%),
+                  linear-gradient(180deg, #070a10, var(--bg));
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    button, input, textarea, select{font:inherit}
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,23,.60);
+      border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(96,165,250,1));
+      box-shadow: 0 12px 30px rgba(34,197,94,.15);
+      position:relative;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:7px;
+      border-radius:10px;
+      background: rgba(11,15,23,.35);
+      border:1px solid rgba(229,231,235,.22);
+    }
+
+    .navlinks{display:flex; gap:14px; align-items:center}
+    .navlinks a{
+      color:var(--muted);
+      padding:10px 10px;
+      border-radius:12px;
+      transition: .18s ease;
+    }
+    .navlinks a:hover{color:var(--text); background: rgba(148,163,184,.10)}
+
+    .navright{display:flex; gap:10px; align-items:center}
+    .pill{
+      padding:9px 12px;
+      border-radius:999px;
+      border: 1px solid rgba(148,163,184,.18);
+      background: rgba(17,24,39,.55);
+      color: var(--muted);
+    }
+
+    .btn{
+      border:1px solid rgba(148,163,184,.18);
+      background: rgba(17,24,39,.55);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      transition: .18s ease;
+      box-shadow: none;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(229,231,235,.28)}
+    .btn:focus{outline:none; box-shadow: var(--ring)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(96,165,250,1));
+      border-color: transparent;
+      color: #0b0f17;
+      font-weight:800;
+    }
+    .btn.primary:hover{filter: brightness(1.03)}
+    .btn.ghost{background: transparent}
+
+    .hamb{display:none}
+
+    /* Hero */
+    .hero{padding: 56px 0 22px}
+    .heroGrid{display:grid; grid-template-columns: 1.2fr .8fr; gap:22px; align-items:stretch}
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      border: 1px solid rgba(148,163,184,.18);
+      background: rgba(15,23,42,.65);
+      padding: 8px 12px;
+      border-radius:999px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .dot{width:9px;height:9px;border-radius:99px;background: var(--brand)}
+
+    h1{font-size: clamp(32px, 4vw, 52px); line-height:1.05; margin: 0 0 12px}
+    .lead{color: var(--muted); font-size: 16.5px; margin:0 0 18px; max-width: 52ch}
+
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .tiny{color: var(--muted); font-size: 13px}
+
+    .card{
+      border:1px solid rgba(148,163,184,.14);
+      background: linear-gradient(180deg, rgba(17,24,39,.65), rgba(15,23,42,.55));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .cardPad{padding: 18px}
+
+    .statGrid{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top: 14px}
+    .stat{padding: 14px; border-radius: 16px; background: rgba(11,15,23,.40); border:1px solid rgba(148,163,184,.12)}
+    .stat .k{font-weight:900; font-size: 18px}
+    .stat .v{color: var(--muted); font-size: 13px}
+
+    .heroAside{display:flex; flex-direction:column; gap:12px}
+    .trust{display:flex; gap:12px; align-items:flex-start}
+    .icon{
+      width:38px;height:38px;border-radius:14px;
+      background: rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.25);
+      display:grid;place-items:center;
+      flex:0 0 auto;
+    }
+    .trust h3{margin:0; font-size: 15px}
+    .trust p{margin:6px 0 0; color:var(--muted); font-size: 13.5px}
+
+    /* Sections */
+    section{padding: 34px 0}
+    .secHead{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom: 16px}
+    .secHead h2{margin:0; font-size: 22px}
+    .secHead p{margin:0; color:var(--muted); max-width: 70ch}
+
+    /* Services */
+    .toolbar{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .input{
+      flex: 1 1 220px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(148,163,184,.18);
+      background: rgba(15,23,42,.55);
+      color: var(--text);
+      outline:none;
+    }
+    .input:focus{box-shadow: var(--ring)}
+
+    .grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+
+    .svc{
+      position:relative;
+      overflow:hidden;
+    }
+    .svc .tag{
+      position:absolute; top:14px; right:14px;
+      padding:6px 10px; border-radius:999px;
+      font-size: 12px; color:#0b0f17;
+      background: linear-gradient(135deg, rgba(34,197,94,1), rgba(96,165,250,1));
+      font-weight:800;
+    }
+    .svc h3{margin: 2px 0 8px; font-size: 16px}
+    .svc p{margin:0; color:var(--muted); font-size: 13.5px}
+    .svc .meta{display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px}
+    .chip{padding:7px 10px; border-radius:999px; border:1px solid rgba(148,163,184,.16); background: rgba(11,15,23,.35); color:var(--muted); font-size: 12.5px}
+    .svc .price{margin-top: 12px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .money{font-weight:900; font-size: 16px}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .plan{padding: 18px}
+    .plan h3{margin:0 0 6px}
+    .plan .sub{color:var(--muted); margin:0 0 12px; font-size: 13.5px}
+    .plan .p{font-weight:950; font-size: 26px; margin: 0 0 10px}
+    .plan ul{margin:0; padding-left: 18px; color: var(--muted)}
+    .plan li{margin:6px 0}
+    .plan .row{display:flex; gap:10px; margin-top: 14px}
+    .plan.pop{border-color: rgba(34,197,94,.25)}
+
+    /* FAQ */
+    details{
+      border:1px solid rgba(148,163,184,.14);
+      background: rgba(15,23,42,.50);
+      border-radius: 16px;
+      padding: 14px 14px;
+    }
+    details + details{margin-top: 10px}
+    summary{cursor:pointer; font-weight:800}
+    details p{color:var(--muted); margin:10px 0 0}
+
+    /* Footer */
+    footer{padding: 30px 0 40px; border-top:1px solid rgba(148,163,184,.12); color: var(--muted)}
+    .foot{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center}
+
+    /* Modal */
+    .overlay{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding: 18px; z-index: 100;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(8px);
+    }
+    .modal{max-width: 720px; width:100%; border-radius: 22px; overflow:hidden}
+    .modalHead{display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid rgba(148,163,184,.12)}
+    .modalHead h3{margin:0; font-size: 16px}
+    .modalBody{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    .help{color: var(--muted); font-size: 13px; margin-top: 8px}
+    .label{font-size: 13px; color: var(--muted); margin: 10px 0 6px}
+    textarea{min-height: 120px; resize: vertical}
+
+    .note{
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px dashed rgba(148,163,184,.22);
+      color: var(--muted);
+      background: rgba(11,15,23,.35);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns: 1fr}
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      .pricing{grid-template-columns: 1fr}
+      .modalBody{grid-template-columns: 1fr}
+      .statGrid{grid-template-columns: 1fr}
+    }
+    @media (max-width: 640px){
+      .navlinks{display:none}
+      .hamb{display:inline-flex}
+      .grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="Legacy Boost">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Legacy Boost</span>
+        </a>
+
+        <nav class="navlinks" aria-label="Навигация">
+          <a href="#services">Услуги</a>
+          <a href="#pricing">Пакеты</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Контакты</a>
+        </nav>
+
+        <div class="navright">
+          <span class="pill" id="statusPill">Онлайн • Ответ 5–30 мин</span>
+          <button class="btn ghost hamb" id="menuBtn" aria-label="Открыть меню">☰</button>
+          <button class="btn primary" id="openOrderTop">Оформить заказ</button>
+        </div>
+      </div>
+
+      <div class="card" id="mobileMenu" style="display:none; margin: 0 0 12px;">
+        <div class="cardPad" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="#services">Услуги</a>
+          <a class="btn" href="#pricing">Пакеты</a>
+          <a class="btn" href="#faq">FAQ</a>
+          <a class="btn" href="#contact">Контакты</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="heroGrid">
+        <div>
+          <div class="badge"><span class="dot"></span> Быстро, аккуратно, с поддержкой</div>
+          <h1>Legacy Boost — магазин услуг для твоего результата</h1>
+          <p class="lead">Создай список услуг, укажи цены, получай заявки через форму. Можно начать с простой версии (эта страница) и потом подключить оплату и личный кабинет.</p>
+          <div class="ctaRow">
+            <button class="btn primary" id="openOrderHero">Выбрать услугу</button>
+            <a class="btn" href="#services">Смотреть каталог</a>
+            <span class="tiny">Без регистрации • Данные хранятся у тебя (локально/в почте)</span>
+          </div>
+
+          <div class="statGrid">
+            <div class="stat">
+              <div class="k">24/7</div>
+              <div class="v">приём заявок</div>
+            </div>
+            <div class="stat">
+              <div class="k">10+</div>
+              <div class="v">категорий услуг</div>
+            </div>
+            <div class="stat">
+              <div class="k">100%</div>
+              <div class="v">настраиваемо</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="heroAside">
+          <div class="card cardPad">
+            <div class="trust">
+              <div class="icon" aria-hidden="true">⚡</div>
+              <div>
+                <h3>Быстрый старт</h3>
+                <p>Поменяй услуги в массиве <b>services</b> (внизу файла) — и каталог обновится сам.</p>
+              </div>
+            </div>
+            <div class="trust" style="margin-top:12px;">
+              <div class="icon" aria-hidden="true">🛡️</div>
+              <div>
+                <h3>Прозрачные правила</h3>
+                <p>Добавь условия, сроки и гарантии — это снижает спорные ситуации.</p>
+              </div>
+            </div>
+            <div class="trust" style="margin-top:12px;">
+              <div class="icon" aria-hidden="true">💬</div>
+              <div>
+                <h3>Связь</h3>
+                <p>Форма заявки готовит текст для отправки в Telegram/Email (без серверов).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cardPad">
+            <b>Важно</b>
+            <p class="help" style="margin:8px 0 0;">
+              Не добавляй услуги, которые нарушают правила платформ/игр или законы. Если продаёшь цифровые услуги — пропиши, что именно клиент получает и какие данные нужны.
+            </p>
+            <div class="note" style="margin-top:12px;">
+              Хочешь оплату картой/Apple Pay? Обычно подключают Stripe / PayPal + небольшой сервер или платформу (например, Shopify). Я могу дать готовую схему под твой вариант.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <h2>Каталог услуг</h2>
+            <p>Найди нужное, нажми “Заказать” — и заполни краткие детали. Всё на одной странице.</p>
+          </div>
+          <div class="toolbar">
+            <input class="input" id="search" placeholder="Поиск по услугам…" autocomplete="off" />
+            <select class="input" id="category" style="flex:0 0 220px;">
+              <option value="">Все категории</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="servicesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <h2>Пакеты</h2>
+            <p>Примерные пакеты. Можешь удалить, поменять цены и описание под себя.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="card plan">
+            <h3>Starter</h3>
+            <p class="sub">Если хочешь попробовать</p>
+            <p class="p">$19+</p>
+            <ul>
+              <li>1 услуга на выбор</li>
+              <li>Срок: 24–48 часов</li>
+              <li>Поддержка в чате</li>
+            </ul>
+            <div class="row">
+              <button class="btn" data-open-order="Starter">Оформить</button>
+              <button class="btn ghost" data-scroll="#services">Выбрать услугу</button>
+            </div>
+          </div>
+
+          <div class="card plan pop">
+            <h3>Pro</h3>
+            <p class="sub">Самый популярный</p>
+            <p class="p">$49+</p>
+            <ul>
+              <li>2 услуги / комбо</li>
+              <li>Приоритет в очереди</li>
+              <li>Срок: 6–24 часа</li>
+            </ul>
+            <div class="row">
+              <button class="btn primary" data-open-order="Pro">Оформить</button>
+              <button class="btn ghost" data-scroll="#faq">Вопросы</button>
+            </div>
+          </div>
+
+          <div class="card plan">
+            <h3>Custom</h3>
+            <p class="sub">Нестандартный запрос</p>
+            <p class="p">$—</p>
+            <ul>
+              <li>Индивидуальная оценка</li>
+              <li>Чёткие условия и сроки</li>
+              <li>Согласование перед оплатой</li>
+            </ul>
+            <div class="row">
+              <button class="btn" data-open-order="Custom">Написать</button>
+              <button class="btn ghost" data-scroll="#contact">Контакты</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <h2>FAQ</h2>
+            <p>Ответы на частые вопросы. Отредактируй под свои услуги.</p>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Как происходит заказ?</summary>
+          <p>Вы выбираете услугу → заполняете детали → получаете подтверждение и сроки. После согласования можно переходить к оплате (если подключишь платежи).</p>
+        </details>
+        <details>
+          <summary>Что нужно от клиента?</summary>
+          <p>Только то, что необходимо для выполнения. Всегда перечисляй заранее: данные, дедлайны, предпочтения.</p>
+        </details>
+        <details>
+          <summary>Можно ли сделать возврат?</summary>
+          <p>Зависит от услуги. Пропиши политику: до начала работы — да/нет, после выполнения — нет/частично, и т.д.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="secHead">
+          <div>
+            <h2>Контакты</h2>
+            <p>Укажи свои реальные контакты. Сейчас стоят заглушки.</p>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1.2fr .8fr;">
+          <div class="card cardPad">
+            <h3 style="margin:0 0 8px;">Связаться</h3>
+            <p class="help" style="margin:0 0 12px;">Самый простой вариант без серверов: укажи Telegram и Email — форма заказа будет готовить сообщение.</p>
+            <div class="note">
+              <b>Где менять контакты:</b> в секции <i>CONFIG</i> внизу файла. Там же валюта, время ответа и ссылки.
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top: 14px;">
+              <a class="btn" id="tgLink" href="#">Telegram</a>
+              <a class="btn" id="mailLink" href="#">Email</a>
+              <a class="btn" id="instaLink" href="#">Instagram</a>
+            </div>
+          </div>
+
+          <div class="card cardPad">
+            <h3 style="margin:0 0 8px;">Быстрый заказ</h3>
+            <p class="help" style="margin:0 0 12px;">Если не хочешь выбирать — просто опиши запрос.</p>
+            <button class="btn primary" id="openOrderContact" style="width:100%;">Открыть форму</button>
+            <p class="help">Совет: добавь “Правила/Terms” и “Политику приватности”, если запускаешь продажи публично.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© <span id="year"></span> Legacy Boost</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn" href="#top">Наверх</a>
+        <a class="btn" href="#services">Каталог</a>
+        <a class="btn" href="#contact">Контакты</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Оформление заказа">
+    <div class="card modal">
+      <div class="cardPad modalHead">
+        <h3 id="modalTitle">Оформить заказ</h3>
+        <button class="btn" id="closeModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="cardPad">
+        <div class="modalBody">
+          <div>
+            <div class="label">Услуга</div>
+            <select class="input" id="orderService"></select>
+
+            <div class="label">Имя (или ник)</div>
+            <input class="input" id="orderName" placeholder="Например: Michael" />
+
+            <div class="label">Контакт (Telegram/Email)</div>
+            <input class="input" id="orderContact" placeholder="@username или email" />
+
+            <div class="label">Срок / дедлайн</div>
+            <input class="input" id="orderDeadline" placeholder="Например: сегодня до 22:00" />
+
+            <p class="help">После отправки откроется Telegram/почта с готовым текстом. Ты решаешь, как дальше принимать оплату.</p>
+          </div>
+
+          <div>
+            <div class="label">Детали заказа</div>
+            <textarea class="input" id="orderDetails" placeholder="Опиши, что нужно, и любые важные требования..."></textarea>
+
+            <div class="note" style="margin-top:12px;">
+              <b>Совет по продажам:</b> укажи, что входит в услугу, и что не входит. Добавь список нужных данных.
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn primary" id="sendTelegram" style="flex:1 1 180px;">Отправить в Telegram</button>
+              <button class="btn" id="sendEmail" style="flex:1 1 180px;">Отправить на Email</button>
+            </div>
+
+            <p class="help" id="previewHelp"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =============================
+       CONFIG — поменяй под себя
+    ============================== */
+    const CONFIG = {
+      currency: "USD",
+      responseTime: "5–30 мин",
+      telegramUsername: "legacyboost",        // без @
+      email: "hello@legacyboost.example",     // твой email
+      instagram: "https://instagram.com/legacyboost",
+      brandName: "Legacy Boost",
+    };
+
+    /*
+      Каталог услуг.
+      - category: для фильтра
+      - price: число или строка (например "от $19")
+      - eta: сроки выполнения
+      - featured: покажет ярлык "ТОП"
+    */
+    const services = [
+      {
+        id: "svc-1",
+        title: "Консультация / аудит",
+        desc: "Разберём запрос, предложим план, сроки и стоимость.",
+        category: "Консультации",
+        price: 19,
+        eta: "30–60 мин",
+        featured: true,
+      },
+      {
+        id: "svc-2",
+        title: "Пакет “Быстрый старт”",
+        desc: "Сделаем основное быстро и по чеклисту.",
+        category: "Пакеты",
+        price: 49,
+        eta: "6–24 часа",
+        featured: true,
+      },
+      {
+        id: "svc-3",
+        title: "Индивидуальный запрос",
+        desc: "Нестандартная задача — оценим и предложим условия.",
+        category: "Кастом",
+        price: "По запросу",
+        eta: "Зависит от задачи",
+        featured: false,
+      },
+      {
+        id: "svc-4",
+        title: "Поддержка и сопровождение",
+        desc: "Помогаем довести результат до конца, отвечаем по ходу.",
+        category: "Поддержка",
+        price: 29,
+        eta: "1–3 дня",
+        featured: false,
+      },
+      {
+        id: "svc-5",
+        title: "Премиум приоритет",
+        desc: "Берём в работу вне очереди (при наличии слота).",
+        category: "Премиум",
+        price: 79,
+        eta: "1–6 часов",
+        featured: false,
+      },
+      {
+        id: "svc-6",
+        title: "Подписка (месяц)",
+        desc: "Регулярные задачи + приоритетные ответы.",
+        category: "Подписка",
+        price: 149,
+        eta: "30 дней",
+        featured: false,
+      },
+    ];
+
+    /* =============================
+       Helpers
+    ============================== */
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    function money(v){
+      if (typeof v === "number") return new Intl.NumberFormat("en-US", { style:"currency", currency: CONFIG.currency }).format(v);
+      return String(v);
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function buildOrderMessage({serviceTitle, priceText, name, contact, deadline, details}){
+      const lines = [
+        `📦 Заказ: ${serviceTitle}`,
+        `💰 Цена: ${priceText}`,
+        name ? `👤 Клиент: ${name}` : null,
+        contact ? `📲 Контакт: ${contact}` : null,
+        deadline ? `⏱ Дедлайн: ${deadline}` : null,
+        details ? `📝 Детали: ${details}` : null,
+        "—",
+        `Отправлено с сайта ${CONFIG.brandName}`
+      ].filter(Boolean);
+      return lines.join("\n");
+    }
+
+    /* =============================
+       Render services
+    ============================== */
+    const grid = $("#servicesGrid");
+    const search = $("#search");
+    const category = $("#category");
+
+    function categoriesFromServices(){
+      return Array.from(new Set(services.map(s => s.category))).sort((a,b)=>a.localeCompare(b));
+    }
+
+    function renderCategoryOptions(){
+      const cats = categoriesFromServices();
+      for (const c of cats){
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        category.appendChild(opt);
+      }
+    }
+
+    function matches(s, q, cat){
+      const qq = q.trim().toLowerCase();
+      const okQ = !qq || (s.title + " " + s.desc + " " + s.category).toLowerCase().includes(qq);
+      const okC = !cat || s.category === cat;
+      return okQ && okC;
+    }
+
+    function renderServices(){
+      const q = search.value;
+      const cat = category.value;
+
+      const filtered = services
+        .filter(s => matches(s, q, cat))
+        .sort((a,b) => (b.featured === a.featured ? 0 : b.featured ? 1 : -1));
+
+      grid.innerHTML = filtered.map(s => {
+        const priceText = money(s.price);
+        return `
+          <article class="card cardPad svc">
+            ${s.featured ? `<span class=\"tag\">ТОП</span>` : ""}
+            <h3>${escapeHtml(s.title)}</h3>
+            <p>${escapeHtml(s.desc)}</p>
+            <div class="meta">
+              <span class="chip">${escapeHtml(s.category)}</span>
+              <span class="chip">⏱ ${escapeHtml(s.eta)}</span>
+            </div>
+            <div class="price">
+              <span class="money">${escapeHtml(priceText)}</span>
+              <button class="btn primary" data-order="${escapeHtml(s.id)}">Заказать</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (filtered.length === 0){
+        grid.innerHTML = `
+          <div class="card cardPad" style="grid-column: 1/-1;">
+            <b>Ничего не найдено</b>
+            <p class="help" style="margin:8px 0 0;">Попробуй другой запрос или сбрось фильтр категории.</p>
+          </div>
+        `;
+      }
+
+      $$('[data-order]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.getAttribute('data-order')));
+      });
+    }
+
+    /* =============================
+       Modal
+    ============================== */
+    const overlay = $("#overlay");
+    const closeModalBtn = $("#closeModal");
+    const orderService = $("#orderService");
+    const orderName = $("#orderName");
+    const orderContact = $("#orderContact");
+    const orderDeadline = $("#orderDeadline");
+    const orderDetails = $("#orderDetails");
+    const previewHelp = $("#previewHelp");
+
+    function renderServiceSelect(){
+      orderService.innerHTML = services.map(s => {
+        return `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)} — ${escapeHtml(money(s.price))}</option>`;
+      }).join("");
+    }
+
+    function getServiceById(id){
+      return services.find(s => s.id === id) || services[0];
+    }
+
+    function openModal(serviceIdOrPlan){
+      overlay.style.display = "flex";
+      document.body.style.overflow = "hidden";
+
+      // If string isn't a service id, open with first service and put plan into details
+      const asService = services.some(s => s.id === serviceIdOrPlan);
+      if (asService){
+        orderService.value = serviceIdOrPlan;
+        previewHelp.textContent = "";
+      } else {
+        orderService.value = services[0].id;
+        orderDetails.value = `Пакет: ${serviceIdOrPlan}\n` + (orderDetails.value || "");
+        previewHelp.textContent = `Выбран пакет: ${serviceIdOrPlan}`;
+      }
+
+      // Focus
+      setTimeout(() => orderName.focus(), 60);
+    }
+
+    function closeModal(){
+      overlay.style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    function currentOrderMessage(){
+      const svc = getServiceById(orderService.value);
+      return buildOrderMessage({
+        serviceTitle: svc.title,
+        priceText: money(svc.price),
+        name: orderName.value.trim(),
+        contact: orderContact.value.trim(),
+        deadline: orderDeadline.value.trim(),
+        details: orderDetails.value.trim(),
+      });
+    }
+
+    $("#sendTelegram").addEventListener("click", () => {
+      const msg = encodeURIComponent(currentOrderMessage());
+      const url = `https://t.me/${CONFIG.telegramUsername}?text=${msg}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    $("#sendEmail").addEventListener("click", () => {
+      const subject = encodeURIComponent(`Заказ с сайта ${CONFIG.brandName}`);
+      const body = encodeURIComponent(currentOrderMessage());
+      const url = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+      window.location.href = url;
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.style.display === "flex") closeModal(); });
+
+    /* =============================
+       Nav / UI
+    ============================== */
+    function smoothScrollTo(hash){
+      const el = document.querySelector(hash);
+      if (!el) return;
+      el.scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+
+    $$('[data-scroll]').forEach(b => {
+      b.addEventListener('click', () => smoothScrollTo(b.getAttribute('data-scroll')));
+    });
+
+    $("#menuBtn").addEventListener("click", () => {
+      const m = $("#mobileMenu");
+      m.style.display = m.style.display === "none" ? "block" : "none";
+    });
+
+    $("#openOrderTop").addEventListener("click", () => openModal(services[0].id));
+    $("#openOrderHero").addEventListener("click", () => openModal(services[0].id));
+    $("#openOrderContact").addEventListener("click", () => openModal(services[0].id));
+
+    $$('[data-open-order]').forEach(b => {
+      b.addEventListener('click', () => openModal(b.getAttribute('data-open-order')));
+    });
+
+    search.addEventListener("input", renderServices);
+    category.addEventListener("change", renderServices);
+
+    // Contacts
+    $("#tgLink").href = `https://t.me/${CONFIG.telegramUsername}`;
+    $("#mailLink").href = `mailto:${CONFIG.email}`;
+    $("#instaLink").href = CONFIG.instagram;
+
+    // Status pill
+    $("#statusPill").textContent = `Онлайн • Ответ ${CONFIG.responseTime}`;
+
+    // Footer year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Init
+    renderCategoryOptions();
+    renderServiceSelect();
+    renderServices();
+  </script>
+</body>
+</html>
